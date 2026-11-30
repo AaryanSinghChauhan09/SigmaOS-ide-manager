@@ -1,0 +1,9 @@
+[component]
+name = "ide-manager"
+description = "IDE and editor configuration"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "development"
+provides = ["ide-management", "project-templates", "file-associations"]
+depends = []
+entrypoint = "sigmaos-ide-manager"
