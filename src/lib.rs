@@ -96,14 +96,22 @@ impl IdeManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for i in p.ides { ides.insert(i.id.clone(), i); }
+                for i in p.ides {
+                    ides.insert(i.id.clone(), i);
+                }
                 default_ide = p.default_ide;
                 templates = p.templates;
                 file_associations = p.file_associations;
             }
         }
 
-        Ok(Self { ides, default_ide, templates, file_associations, state_path })
+        Ok(Self {
+            ides,
+            default_ide,
+            templates,
+            file_associations,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), IdeError> {
@@ -114,8 +122,15 @@ impl IdeManager {
             templates: &'a [Template],
             file_associations: &'a HashMap<String, String>,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { ides: self.ides.values().collect(), default_ide: &self.default_ide, templates: &self.templates, file_associations: &self.file_associations };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            ides: self.ides.values().collect(),
+            default_ide: &self.default_ide,
+            templates: &self.templates,
+            file_associations: &self.file_associations,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -125,7 +140,9 @@ impl IdeManager {
     }
 
     pub fn remove_ide(&mut self, id: &str) -> Result<(), IdeError> {
-        self.ides.remove(id).ok_or_else(|| IdeError::IdeNotFound(id.to_string()))?;
+        self.ides
+            .remove(id)
+            .ok_or_else(|| IdeError::IdeNotFound(id.to_string()))?;
         if self.default_ide.as_ref() == Some(&id.to_string()) {
             self.default_ide = None;
         }
@@ -158,7 +175,9 @@ impl IdeManager {
     }
 
     pub fn get_ide_for_extension(&self, extension: &str) -> Option<&Ide> {
-        self.file_associations.get(extension).and_then(|id| self.ides.get(id))
+        self.file_associations
+            .get(extension)
+            .and_then(|id| self.ides.get(id))
     }
 }
 

@@ -33,7 +33,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-ide" => {
-            if args.len() < 5 { eprintln!("Usage: {} add-ide <id> <name> <path> [kind]", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!("Usage: {} add-ide <id> <name> <path> [kind]", args[0]);
+                process::exit(1);
+            }
             let ide = Ide {
                 id: args[2].clone(),
                 kind: parse_kind(args.get(5).unwrap_or(&"other".to_string())),
@@ -47,24 +50,39 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("IDE added");
         }
         "remove-ide" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-ide <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-ide <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_ide(&args[2])?;
             mgr.save()?;
             println!("IDE removed");
         }
         "list-ides" => {
             for i in mgr.ides.values() {
-                println!("{} {} - {:?} - enabled: {}", i.id, i.name, i.kind, i.enabled);
+                println!(
+                    "{} {} - {:?} - enabled: {}",
+                    i.id, i.name, i.kind, i.enabled
+                );
             }
         }
         "set-default" => {
-            if args.len() < 3 { eprintln!("Usage: {} set-default <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} set-default <id>", args[0]);
+                process::exit(1);
+            }
             mgr.set_default_ide(&args[2])?;
             mgr.save()?;
             println!("Default IDE set");
         }
         "add-template" => {
-            if args.len() < 6 { eprintln!("Usage: {} add-template <id> <name> <language> <path>", args[0]); process::exit(1); }
+            if args.len() < 6 {
+                eprintln!(
+                    "Usage: {} add-template <id> <name> <language> <path>",
+                    args[0]
+                );
+                process::exit(1);
+            }
             mgr.add_template(Template {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -75,13 +93,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Template added");
         }
         "remove-template" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-template <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-template <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_template(&args[2]);
             mgr.save()?;
             println!("Template removed");
         }
         "set-association" => {
-            if args.len() < 4 { eprintln!("Usage: {} set-association <extension> <ide-id>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} set-association <extension> <ide-id>", args[0]);
+                process::exit(1);
+            }
             mgr.set_file_association(args[2].clone(), args[3].clone());
             mgr.save()?;
             println!("File association set");
