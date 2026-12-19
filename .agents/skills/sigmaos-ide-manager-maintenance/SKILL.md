@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ide-manager-maintenance
-description: Maintain SigmaOS-ide-manager (system): IDE and editor configuration
+description: "Maintain SigmaOS-ide-manager (system): IDE and editor configuration"
 ---
 
 # SigmaOS-ide-manager Maintenance & Parity Skill
