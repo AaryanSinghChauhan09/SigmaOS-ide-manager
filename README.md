@@ -28,4 +28,3 @@ sigmaos-ide-manager path
 
 - [SigmaOS-vscode](https://github.com/AaryanSinghChauhan09/SigmaOS-vscode)
 - [SigmaOS-neovim](https://github.com/AaryanSinghChauhan09/SigmaOS-neovim)
-- [SigmaOS-emacs](https://github.com/AaryanSinghChauhan09/SigmaOS-emacs)
