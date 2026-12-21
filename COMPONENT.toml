@@ -7,3 +7,6 @@ category = "development"
 provides = ["ide-management", "project-templates", "file-associations"]
 depends = []
 entrypoint = "sigmaos-ide-manager"
+
+[maturity]
+status = "implemented"
