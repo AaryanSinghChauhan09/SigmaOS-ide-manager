@@ -3,7 +3,7 @@ name = "sigmaos_ide_manager"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: IDE and editor configuration"
+description = "IDE and editor configuration"
 
 [lib]
 name = "sigmaos_ide_manager"
