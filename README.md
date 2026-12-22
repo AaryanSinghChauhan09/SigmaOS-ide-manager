@@ -26,5 +26,5 @@ sigmaos-ide-manager path
 
 ## See Also
 
-- [SigmaOS-vscode](https://github.com/AaryanSinghChauhan09/SigmaOS-vscode)
-- [SigmaOS-neovim](https://github.com/AaryanSinghChauhan09/SigmaOS-neovim)
+- [SigmaOS-vscode](https://github.com/AaryanSinghChauhan09/SigmaOS-vscode) — VS Code-compatible editor launcher — picks code/codium/vscodium/code-oss.
+- [SigmaOS-neovim](https://github.com/AaryanSinghChauhan09/SigmaOS-neovim) — Neovim launcher with SigmaOS config-dir support.
