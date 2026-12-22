@@ -8,5 +8,9 @@ provides = ["ide-management", "project-templates", "file-associations"]
 depends = []
 entrypoint = "sigmaos-ide-manager"
 
+[contract]
+provides = ["sigmaos-ide-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

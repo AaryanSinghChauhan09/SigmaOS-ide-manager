@@ -6,7 +6,7 @@ IDE and editor configuration
 
 SigmaOS-ide-manager is a SigmaOS component. **Category:** development
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-ide-manager`
 
 **Depends on:** (none)
 
