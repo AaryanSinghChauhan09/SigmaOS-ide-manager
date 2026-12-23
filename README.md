@@ -24,6 +24,13 @@ sigmaos-ide-manager set-association <extension> <ide-id>
 sigmaos-ide-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-vscode](https://github.com/AaryanSinghChauhan09/SigmaOS-vscode) — VS Code-compatible editor launcher — picks code/codium/vscodium/code-oss.
