@@ -4,7 +4,7 @@ description = "IDE and editor configuration"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "development"
+category = "Developer Tools"
 entrypoint = "sigmaos-ide-manager"
 
 [contract]
