@@ -2,15 +2,15 @@
 name = "SigmaOS-ide-manager"
 description = "IDE and editor configuration"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "development"
-provides = ["ide-management", "project-templates", "file-associations"]
-depends = []
 entrypoint = "sigmaos-ide-manager"
 
 [contract]
-provides = ["sigmaos-ide-manager"]
+provides = ["sigmaos-ide-manager", "ide-management", "project-templates", "file-associations"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
